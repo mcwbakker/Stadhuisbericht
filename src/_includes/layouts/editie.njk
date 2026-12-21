@@ -41,7 +41,7 @@ layout: layouts/base.njk
 
     <!-- RUBRIEK 2: Onder de radar -->
     {% if rubriek2 %}
-    <div class="section">
+    <div class="radar">
       <h2>{{ rubriek2.titel }}</h2>
       <div class="lead">{{ rubriek2.lead }}</div>
       {% if rubriek2.tekst %}{{ rubriek2.tekst | safe }}{% endif %}
