@@ -23,6 +23,22 @@
   <link rel="stylesheet" href="/assets/styles.css">
   <!-- Umami analytics (privacyvriendelijk, cookieloos) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="20eddeeb-4d65-4454-8c5a-49e2e2d884e5"></script>
+  <!-- Doorkliks op uitgaande links en mailadressen als Umami-event -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("a[href]").forEach(function (a) {
+        var href = a.getAttribute("href") || "";
+        var isMail = href.indexOf("mailto:") === 0;
+        var isExternal = /^https?:\/\//i.test(href) && a.hostname !== location.hostname;
+        if (!isMail && !isExternal) return;
+        a.addEventListener("click", function () {
+          if (window.umami) {
+            window.umami.track(isMail ? "E-mail klik" : "Uitgaande klik", { url: href });
+          }
+        });
+      });
+    });
+  </script>
 </head>
 <body>
   <div class="wrap">
