@@ -158,6 +158,32 @@ body {
   padding-top: 28px;
 }
 
+/* ===== ONDER DE RADAR (accentblok) ===== */
+.radar {
+  background: var(--creme-dark);
+  border-left: 4px solid var(--gold);
+  margin: 28px 0;
+  padding: 24px 28px;
+  border-radius: 4px;
+}
+.radar h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  color: var(--navy);
+  margin: 0 0 6px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.radar .lead {
+  font-size: 11px;
+  color: var(--gold);
+  margin: 0 0 16px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+.radar p { margin: 0 0 12px; font-size: 14.5px; color: var(--tekst); }
+
 /* ===== PS-BLOK ===== */
 .ps {
   background: var(--creme-dark);
@@ -255,5 +281,6 @@ body {
   .title { font-size: 28px; }
   .index-title { font-size: 30px; }
   .dossier { margin: 24px -20px 0; padding: 28px 20px 24px; }
+  .radar { margin: 24px 0; padding: 20px; }
   .footer { padding: 20px; }
 }
