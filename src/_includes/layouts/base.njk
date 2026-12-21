@@ -31,10 +31,19 @@
         var isMail = href.indexOf("mailto:") === 0;
         var isExternal = /^https?:\/\//i.test(href) && a.hostname !== location.hostname;
         if (!isMail && !isExternal) return;
-        a.addEventListener("click", function () {
-          if (window.umami) {
-            window.umami.track(isMail ? "E-mail klik" : "Uitgaande klik", { url: href });
-          }
+        a.addEventListener("click", function (e) {
+          if (!window.umami) return;
+          var name = isMail ? "E-mail klik" : "Uitgaande klik";
+          var keepsPage = isMail || a.target === "_blank" || e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1;
+          if (keepsPage) { window.umami.track(name, { url: href }); return; }
+          e.preventDefault();
+          var done = false;
+          var go = function () { if (!done) { done = true; window.location.href = href; } };
+          try {
+            var p = window.umami.track(name, { url: href });
+            if (p && typeof p.then === "function") { p.then(go, go); }
+          } catch (err) {}
+          setTimeout(go, 250);
         });
       });
     });
